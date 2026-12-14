@@ -5,6 +5,8 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,17 +30,10 @@ public class CategoryService {
     }
     
     @Transactional (readOnly = true)
-    public List<CategoryDTO> findAll() {
-        List<Category> list = repository.findAll();
-        List<CategoryDTO> listDto = list.stream()
-                                    .map(x -> new CategoryDTO(x))
-                                    .collect(Collectors.toList());
+    public Page<CategoryDTO> findAllPaged(PageRequest pageRequest) {
+        Page<Category> list = repository.findAll(pageRequest);
+        Page<CategoryDTO> listDto = list.map(x -> new CategoryDTO(x));
         return listDto;
-        // List<CategoryDTO> listDto = new ArrayList<>(null);
-        // for (Category cat : list) {
-        //     listDto.add(new CategoryDTO(cat));
-        // }
-        // return listDto;
     }
 
     @Transactional (readOnly = true)
