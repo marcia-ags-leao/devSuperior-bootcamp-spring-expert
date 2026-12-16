@@ -26,7 +26,7 @@ class DscatalogApplicationTests {
 	void shouldLoadCategoriesFromSqlFile() throws Exception {
 		mockMvc.perform(get("/categories"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[*].name", containsInAnyOrder(
+				.andExpect(jsonPath("$.content[*].name", containsInAnyOrder(
 						"Books", "Electronics", "Clothes", "Pets", "Furniture")));
 	}
 
